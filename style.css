@@ -47,36 +47,45 @@ header.site {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 24px;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
 }
 header.site .brand {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
   letter-spacing: .12em;
   color: var(--ink);
   text-decoration: none;
 }
 header.site .brand small {
+  display: block;
   font-family: var(--sans);
-  color: var(--muted);
+  color: var(--gold);
   font-weight: 500;
-  margin-left: 10px;
-  font-size: .72rem;
-  letter-spacing: .18em;
+  margin-top: 2px;
+  font-size: .62rem;
+  letter-spacing: .42em;
 }
-nav.main { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+nav.main {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav.main::-webkit-scrollbar { display: none; }
 nav.main a {
+  white-space: nowrap;
   color: var(--ink-soft);
   text-decoration: none;
   font-size: .88rem;
   letter-spacing: .06em;
-  padding-bottom: 2px;
-  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% 1px no-repeat;
-  transition: background-size .3s ease, color .3s ease;
+  padding: 2px 14px;
+  border-left: 1px solid var(--line);
+  transition: color .3s ease;
 }
-nav.main a:hover { color: var(--accent); background-size: 100% 1px; }
+nav.main a:first-child { border-left: none; padding-left: 2px; }
+nav.main a:hover { color: var(--accent); }
 
 /* ---------- layout ---------- */
 main { max-width: 880px; margin: 0 auto; padding: 40px 24px 72px; }
@@ -114,7 +123,7 @@ p.lead { font-size: 1.02rem; color: var(--ink-soft); }
 /* ---------- hero (top page) ---------- */
 .hero {
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
+  grid-template-columns: 320px 1fr;
   gap: 48px;
   align-items: center;
   padding: 40px 0 24px;
@@ -124,12 +133,11 @@ p.lead { font-size: 1.02rem; color: var(--ink-soft); }
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
 }
-.hero .kicker {
-  font-size: .72rem;
+.hero .reading {
+  color: var(--muted);
+  font-size: .85rem;
   letter-spacing: .34em;
-  color: var(--accent);
-  font-weight: 700;
-  margin: 0 0 18px;
+  margin: 0 0 2px;
 }
 .hero h1 {
   font-size: 3.2rem;
@@ -137,22 +145,19 @@ p.lead { font-size: 1.02rem; color: var(--ink-soft); }
   margin: 0 0 6px;
   line-height: 1.3;
 }
-.hero .affil {
-  color: var(--muted);
-  letter-spacing: .14em;
-  font-size: .9rem;
-  margin: 0 0 26px;
-}
 .hero .seibun {
   color: var(--ink-soft);
   border-left: 2px solid var(--gold);
   padding-left: 18px;
   margin: 0 0 30px;
 }
-.hero-photo { position: relative; justify-self: end; }
+.hero-photo { position: relative; justify-self: start; grid-column: 1; grid-row: 1; }
+.hero-text { grid-column: 2; grid-row: 1; }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.hero .cta .btn { margin: 0; }
 .hero-photo img {
   display: block;
-  width: min(320px, 100%);
+  width: min(300px, 100%);
   aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top;
@@ -163,16 +168,6 @@ p.lead { font-size: 1.02rem; color: var(--ink-soft); }
   inset: 14px -14px -14px 14px;
   border: 1px solid var(--gold);
   z-index: -1;
-}
-.hero-photo .vertical {
-  position: absolute;
-  top: 0;
-  left: -34px;
-  writing-mode: vertical-rl;
-  font-family: var(--serif);
-  letter-spacing: .42em;
-  font-size: .8rem;
-  color: var(--muted);
 }
 
 /* ---------- events ---------- */
@@ -251,12 +246,13 @@ footer.site a:hover { color: var(--gold); }
 
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
-  header.site { padding: 12px 18px; }
+  header.site { padding: 12px 18px; flex-direction: column; align-items: stretch; gap: 8px; }
+  nav.main { width: 100%; }
   main { padding: 28px 18px 56px; }
   .hero { grid-template-columns: 1fr; gap: 30px; padding-top: 20px; }
-  .hero h1 { font-size: 2.3rem; }
-  .hero-photo { justify-self: center; }
-  .hero-photo .vertical { display: none; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero-photo { grid-column: auto; grid-row: auto; order: -1; justify-self: center; }
+  .hero-text { grid-column: auto; grid-row: auto; }
   table.profile th { width: 34%; }
 }
 
