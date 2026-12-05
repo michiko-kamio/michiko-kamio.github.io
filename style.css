@@ -192,14 +192,15 @@ main.home { max-width: none; padding: 0; }
 }
 .hero-photo .motto {
   position: absolute;
-  right: -2px;
-  bottom: -44px;
+  top: 20px;
+  right: 18px;
   margin: 0;
   writing-mode: vertical-rl;
   font-family: var(--serif);
-  font-size: .92rem;
+  font-size: .95rem;
   letter-spacing: .42em;
-  color: var(--muted);
+  line-height: 1;
+  color: var(--ink-soft);
 }
 .hero .reading { color: var(--muted); font-size: .85rem; letter-spacing: .34em; margin: 0 0 4px; }
 .hero h1 {
@@ -355,7 +356,7 @@ footer.site a:hover { color: #c9bde0; }
   nav.main a { font-size: .84rem; padding: 8px 12px; }
   main { padding: 36px 20px 72px; }
   .home .wrap { padding: 0 20px; }
-  .hero-photo .motto { font-size: .8rem; bottom: -36px; }
+  .hero-photo .motto { font-size: .82rem; top: 14px; right: 12px; }
   .btn { padding: 14px 26px; }
   table.profile th { width: 34%; white-space: normal; }
   table.profile th, table.profile td { padding: 12px 8px; }
