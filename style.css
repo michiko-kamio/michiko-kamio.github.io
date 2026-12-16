@@ -163,7 +163,7 @@ main.home { max-width: none; padding: 0; }
   gap: clamp(40px, 6vw, 88px);
   align-items: center;
   padding-top: clamp(40px, 6vw, 72px);
-  padding-bottom: clamp(64px, 9vw, 112px);
+  padding-bottom: clamp(128px, 13vw, 176px);
   animation: rise 1s ease both;
 }
 @keyframes rise {
